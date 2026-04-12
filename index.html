@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>കുത്തിവര</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-neon">
+    <!-- Pop animation container -->
+    <div id="animation-layer"></div>
+
+    <div class="app-container">
+
+        <!-- LOBBY SCREEN -->
+        <div id="lobby-screen" class="screen active">
+            <h1 class="logo-text">കുത്തിവര</h1>
+            
+            <!-- Neon Core Builder -->
+            <div class="avatar-builder">
+                <div id="avatar-preview">
+                    <!-- JS injects the Custom CSS Avatar Here -->
+                </div>
+                <div class="builder-controls">
+                    <button id="btn-core" class="builder-btn">Change Core</button>
+                    <button id="btn-symbol" class="builder-btn">Change Emoji</button>
+                    <button id="btn-orbit" class="builder-btn">Change Orbit</button>
+                    <div class="builder-color-wrap">
+                        Energy Color: 
+                        <input type="color" id="avatar-color-picker" value="#00ff66" style="background:transparent; border:none; cursor:pointer;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-selector">
+                <div class="theme-option active-theme" data-mode="neon">NEON</div>
+                <div class="theme-option" data-mode="whiteboard">WHITE BOARD</div>
+            </div>
+
+            <div class="input-form">
+                <input type="text" id="player-name" class="neon-input" placeholder="Enter your nickname..." maxlength="15" autocomplete="off">
+                <button id="join-btn" class="neon-btn btn-green">PLAY NOW</button>
+            </div>
+            
+            <div class="online-badge">
+                <div class="badge-inner">Players Online: <span id="online-count">Waiting...</span></div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="game-screen" class="screen">
+            
+            <div class="game-header">
+                <div class="timer-circle" id="timer-display">45s</div>
+                <div class="header-center">
+                    <div class="word-hints" id="word-display">_ _ _ _</div>
+                    <div class="status-text" id="status-display">Waiting for players...</div>
+                    <div class="round-text" id="round-display">Round 1/5</div>
+                </div>
+                <!-- Empty div for flex balance -->
+                <div style="width:50px"></div>
+            </div>
+
+            <div class="game-body">
+                
+                <div class="left-panel">
+                    <div class="chat-panel">
+                        <div class="chat-log" id="chat-messages">
+                            <!-- Messages -->
+                        </div>
+                        <form class="chat-input-row" id="chat-form">
+                            <input type="text" id="chat-input" class="chat-field" placeholder="Type your guess..." autocomplete="off">
+                            <button type="submit" class="chat-send">Send ❯</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="center-panel">
+                    <div class="canvas-wrapper">
+                        <canvas id="game-canvas" width="600" height="600"></canvas>
+                        
+                        <div id="word-selector-overlay" class="overlay hidden">
+                            <div class="word-options" id="word-options"></div>
+                            <button id="refresh-words-btn" class="word-btn" style="margin-top:20px; background:var(--neon-pink); color:white; border:none; box-shadow: 0 0 10px var(--neon-pink);">↻ Refresh Choices</button>
+                        </div>
+
+                        <!-- Scoreboard Overlay -->
+                        <div id="scoreboard-overlay" class="overlay hidden">
+                            <div class="scoreboard-board">
+                                <h2 id="scoreboard-title">ROUND STANDINGS</h2>
+                                <div id="scoreboard-list">
+                                    <!-- Render Leaderboard Here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="floating-actions">
+                            <button id="like-btn" class="floating-btn like-btn">👍 Like</button>
+                            <button id="dislike-btn" class="floating-btn dislike-btn">👎 Dislike</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-panel">
+                    <!-- Players List -->
+                    <div class="players-panel">
+                        <div class="players-scroll" id="player-list">
+                            <!-- Players injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Tools List -->
+                    <div class="tools-panel">
+                        <div class="palette-container">
+                            <div class="colors-row multi-line">
+                                <div class="color-dot active" style="background: #ffffff;" data-color="#ffffff"></div>
+                                <div class="color-dot" style="background: #c0c0c0;" data-color="#c0c0c0"></div>
+                                <div class="color-dot" style="background: #808080;" data-color="#808080"></div>
+                                <div class="color-dot" style="background: #000000;" data-color="#000000"></div>
+                                <div class="color-dot" style="background: #ff0000;" data-color="#ff0000"></div>
+                                <div class="color-dot" style="background: #800000;" data-color="#800000"></div>
+                                <div class="color-dot" style="background: #ffff00;" data-color="#ffff00"></div>
+                                <div class="color-dot" style="background: #808000;" data-color="#808000"></div>
+                                <div class="color-dot" style="background: #00ff00;" data-color="#00ff00"></div>
+                                <div class="color-dot" style="background: #008000;" data-color="#008000"></div>
+                                <div class="color-dot" style="background: #00ffff;" data-color="#00ffff"></div>
+                                <div class="color-dot" style="background: #008080;" data-color="#008080"></div>
+                                <div class="color-dot" style="background: #0000ff;" data-color="#0000ff"></div>
+                                <div class="color-dot" style="background: #000080;" data-color="#000080"></div>
+                                <div class="color-dot" style="background: #ff00ff;" data-color="#ff00ff"></div>
+                                <div class="color-dot" style="background: #800080;" data-color="#800080"></div>
+                                <div class="color-dot" style="background: #ff9900;" data-color="#ff9900"></div>
+                                <div class="color-dot" style="background: #cc6600;" data-color="#cc6600"></div>
+                                <div class="color-dot" style="background: #ff99cc;" data-color="#ff99cc"></div>
+                                <div class="color-dot" style="background: #996633;" data-color="#996633"></div>
+                            </div>
+                            <div class="custom-colors-row">
+                                <input type="color" id="custom-color-picker" class="color-custom" value="#00ff00">
+                                <div class="color-dot custom-slot empty-slot" data-color=""></div>
+                                <div class="color-dot custom-slot empty-slot" data-color=""></div>
+                                <div class="color-dot custom-slot empty-slot" data-color=""></div>
+                                <div class="color-dot custom-slot empty-slot" data-color=""></div>
+                                <div class="color-dot custom-slot empty-slot" data-color=""></div>
+                            </div>
+                        </div>
+                        <div class="actions-row">
+                            <div class="action-btn active" id="draw-btn">✏️ PEN</div>
+                            <div class="action-btn" id="eraser-btn">▨ ERASER</div>
+                            <div class="action-btn" id="fill-btn">🪣 FILL</div>
+                            <div class="action-btn" id="clear-btn">✖ CLR</div>
+                        </div>
+                        <div class="sizes-row">
+                            <input type="range" id="brush-size" min="2" max="25" value="5">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
