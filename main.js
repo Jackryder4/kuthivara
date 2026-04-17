@@ -136,9 +136,8 @@ function playDislikeAnimation() {
 }
 
 
-// If you host your Python server on Render or Koyeb, paste the wss:// URL here.
-// Example: const WS_URL = "wss://kuthivara.onrender.com";
-const WS_URL = "ws://localhost:8765";
+// Production WebSocket Server (Render)
+const WS_URL = "wss://kuthivara.onrender.com";
 
 // --- CANVAS, TOOLS & GLOW LOGIC ---
 const canvas = document.getElementById("game-canvas");
